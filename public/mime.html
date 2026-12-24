@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بدون كلام</title>
+<meta name="claude:search" content="لعبة جماعية عربية بين فريقين: تمثيل مسلسلات وأغاني وأمثال بدون كلام، أو وصف اختراعات وأشياء، مع عداد وقت ونقاط يحسبها صاحب الجلسة. تصميم أصفر بشخصية ممثل صامت. Arabic charades and word description party game with timer and two teams.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--sun:#ffc933;--ink:#1c1420;--a:#d3222f;--b:#1d57d8;--bg:var(--sun);--fg:var(--ink);--soft:#5a4312;--tile:#ffdf85}
+body.t0{--bg:var(--a);--fg:#fff;--soft:#ffe1e0;--tile:#a51622}body.t1{--bg:var(--b);--fg:#fff;--soft:#dde8ff;--tile:#123fa6}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 17px/1.55 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Lalezar,Tajawal,Tahoma,sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,16vw,88px)}h2{font-size:clamp(30px,8vw,42px)}h3{margin:0;font-size:17px}p{margin:0;color:var(--soft)}
+#app{min-height:100%;display:flex;flex-direction:column}
+.scene{display:block;width:100%;height:clamp(230px,42vh,400px)}
+main{width:100%;max-width:580px;margin:0 auto;padding:18px 20px 32px;flex:1;display:flex;flex-direction:column;gap:18px}
+.home{text-align:center}.mid{justify-content:center;align-items:center;text-align:center}.mid>*{max-width:100%}
+.foot{margin-top:auto;display:grid;gap:10px;width:100%}
+button,input{font:inherit;color:inherit;border:0;border-radius:14px;min-height:50px}
+button{cursor:pointer;background:var(--tile);padding:9px 16px;font-weight:700;touch-action:manipulation}
+button.go{background:var(--ink);color:#fff;font-size:21px;min-height:62px}
+.t0 button.go,.t1 button.go{background:var(--sun);color:var(--ink)}
+button.txt{background:none;color:var(--soft);min-height:44px;text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.45;cursor:default}button:active:not(:disabled){transform:scale(.98)}
+:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+input{background:#fff;color:var(--ink);padding:9px 14px;width:100%;font-size:18px}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}label{display:block;margin-bottom:6px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;max-width:580px;margin:0 auto;padding:10px 20px 0}
+header b{font:400 22px Lalezar,Tajawal,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:6px 14px;border-radius:22px;font-weight:500}
+.chips [aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
+.set{display:grid;gap:8px}
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.teams section{color:#fff;border-radius:18px;padding:12px;display:grid;gap:8px;align-content:start;--tile:#0000003d}
+.teams section:first-child{background:var(--a)}.teams section:last-child{background:var(--b)}
+.teams b{font:400 24px/1.1 Lalezar,Tajawal,sans-serif;overflow-wrap:anywhere}
+.pl{display:flex;gap:4px;align-items:stretch}.pl button{min-height:44px;padding:4px 10px;flex:1;overflow-wrap:anywhere;font-weight:500;line-height:1.2}.pl .x{flex:0 0 40px;padding:0}
+.pl.off{opacity:.45}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.score div{border-radius:16px;padding:8px 10px;color:#fff;display:grid;justify-items:center;line-height:1.2;border:3px solid #ffffff59}
+.score div:first-child{background:var(--a)}.score div:last-child{background:var(--b)}
+.score .on{border-color:var(--sun)}.score .big{font-size:44px}.score span{font-size:15px;overflow-wrap:anywhere}
+.score nav{display:flex;gap:8px;--tile:#0000003d}.score nav button{min-height:44px;width:44px;padding:0;font-size:20px}
+.card{width:100%;background:#fff;color:var(--ink);border-radius:22px;padding:28px 18px;display:grid;gap:8px;justify-items:center}
+.card .big{font-size:clamp(38px,11vw,60px);overflow-wrap:anywhere}.card p{color:#66566c}
+.tag{background:var(--sun);color:var(--ink);border-radius:20px;padding:3px 14px;font-weight:700;font-size:15px}
+.clock{position:relative;width:min(66vw,270px);aspect-ratio:1}.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock .big{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(84px,24vw,116px);font-variant-numeric:tabular-nums;direction:ltr}
+.hot .big{animation:p .5s infinite alternate}@keyframes p{to{transform:scale(1.12)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{min-height:76px;font-size:24px}
+.ok{background:#17803d!important;color:#fff!important}.no{background:var(--ink)!important;color:#fff!important}
+.code{font:400 54px/1 Lalezar,Tajawal,sans-serif;letter-spacing:6px;direction:ltr}
+.room{background:var(--tile);border-radius:20px;padding:14px;display:grid;gap:8px;justify-items:center}.room button{background:var(--ink);color:#fff}
+details{background:var(--tile);border-radius:16px;padding:2px 18px;text-align:start;width:100%}summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:700}
+details ol{margin:0 0 14px;padding-inline-start:20px}details li{margin-bottom:6px}details p{padding-bottom:14px}
+a{color:var(--soft);padding:8px}
+#msg{position:fixed;bottom:20px;inset-inline:16px;margin:auto;max-width:420px;background:var(--ink);color:#fff;border:2px solid #fff;border-radius:14px;padding:12px 18px;text-align:center;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}#msg.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"></div><div id="msg" role="status"></div>
+<script src="mime-words.js"></script><script src="mime.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+const face = (x, hat, arm, mouth) => `<g transform="translate(${x} 0)">${arm}<path d="M-62 400V210a62 62 0 0 1 124 0v190z" fill="#fff"/><path d="M-62 262H62M-62 298H62M-62 334H62M-62 370H62" stroke="#1c1420" stroke-width="15"/><path d="M34 158a62 62 0 0 1 28 52v190H36c10-70 12-170-2-242z" fill="#1c1420" opacity=".14"/>
+<path d="M-68 182Q-52 124 0 122T68 182z" fill="${hat}"/><path d="M-4 122q2-14 12-16" stroke="${hat}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="-22" cy="206" r="7" fill="#1c1420"/><circle cx="22" cy="206" r="7" fill="#1c1420"/><path d="M-22 190v-9M22 190v-9M-22 222v9M22 222v9" stroke="#1c1420" stroke-width="4" stroke-linecap="round"/><circle cx="-38" cy="226" r="9" fill="#ffa9a0"/><circle cx="38" cy="226" r="9" fill="#ffa9a0"/>${mouth}</g>`;
+const limb = d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`;
+const glove = (x, y) => `<circle cx="${x}" cy="${y}" r="20" fill="#fff" stroke="#1c1420" stroke-width="4"/>`;
+const scene = `<svg class="scene" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ممثلين صامتين على مسرح">
+<rect width="800" height="400" fill="#1c1420"/><path d="M330 0h140l190 400H140z" fill="#ffc933" opacity=".92"/><ellipse cx="400" cy="372" rx="270" ry="34" fill="#ffe08a"/>
+${face(300, '#d3222f', limb('M-46 290L-104 236V176') + limb('M46 290L92 232') + glove(-104, 170) + glove(94, 226), '<path d="M-14 236q14 14 28 0" fill="none" stroke="#d3222f" stroke-width="7" stroke-linecap="round"/>')}
+${face(500, '#1d57d8', limb('M-46 290L-88 250') + limb('M46 290L108 250V190') + glove(-90, 246) + glove(108, 184), '<circle cx="0" cy="238" r="9" fill="#d3222f"/>')}
+<path d="M0 0h190q-8 210-84 400H0z" fill="#d3222f"/><path d="M800 0H610q8 210 84 400h106z" fill="#d3222f"/><path d="M50 0q6 210-22 400M112 0q2 200-46 400M750 0q-6 210 22 400M688 0q-2 200 46 400" stroke="#8f0f1b" stroke-width="13" fill="none"/>
+<path d="M0 0h800v34q-50 44-100 0-50 44-100 0-50 44-100 0-50 44-100 0-50 44-100 0-50 44-100 0-50 44-100 0-50 44-100 0z" fill="#a51622"/></svg>`;
+
+let mode = 'home', G = null, V = null, open = false, hasServer = false, me = null, es = null, q = Promise.resolve(), endAt = 0, rang = false;
+let names = store.get('mime-names') || ['', ''];
+let join = (location.hash.match(/^#r-(\d{4})$/) || [])[1] || '';
+const local = () => mode === 'local';
+const isHost = () => local() || V.me === V.host;
+const P = id => V.players.find(p => p.id === id);
+function toast(t) { const m = $('#msg'); m.textContent = t; m.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => m.classList.remove('on'), 2600); }
+
+/* صوت بسيط عند نهاية الوقت */
+let au;
+const wake = () => { try { au ||= new (window.AudioContext || window.webkitAudioContext)(); au.resume(); } catch {} };
+const beep = (f, d) => { try { const o = au.createOscillator(), g = au.createGain(); o.frequency.value = f; g.gain.value = .15; o.connect(g).connect(au.destination); o.start(); o.stop(au.currentTime + d); } catch {} };
+
+const call = b => q = q.then(async () => {
+  try {
+    const r = await (await fetch('api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...b, game: 'mime' }) })).json();
+    if (r.error) toast(r.error);
+    if (r.gone && b.key) quit();
+    return r;
+  } catch { toast('الاتصال ضعيف، جرب مرة ثانية'); return {}; }
+});
+function send(a) {
+  if (!local()) return call({ ...a, room: me.room, key: me.key });
+  const e = Mime.act(G, G.host, a);
+  if (e) toast(e);
+  if (a.t !== 'swap') open = false;
+  draw();
+}
+function connect(m) {
+  me = m; store.set('mime-room', m); mode = 'online'; V = null;
+  history.replaceState(null, '', '#r-' + m.room);
+  es?.close();
+  es = new EventSource(`api/events?room=${encodeURIComponent(m.room)}&key=${encodeURIComponent(m.key)}`);
+  es.onmessage = e => {
+    const d = JSON.parse(e.data);
+    if (d.gone) { toast('خرجت من الجلسة'); return quit(); }
+    V = d; clock(); draw();
+  };
+  draw();
+}
+function quit() { es?.close(); es = null; me = V = null; join = ''; store.set('mime-room', null); history.replaceState(null, '', location.pathname); mode = 'home'; draw(); }
+function clock() { if (V.phase === 'play') { endAt = Date.now() + V.left; rang = false; } }
+
+const btn = (a, t, cl = '', v = '', x = '') => `<button class="${cl}" data-a="${a}" data-v="${esc(v)}" ${x}>${t}</button>`;
+const RULES = `<details><summary>طريقة اللعب</summary><ol><li>تنقسمون فريقين، وكل دور يطلع واحد من فريق.</li><li>تطلع له كلمة. في التمثيل يمثلها بدون ولا حرف، وفي الوصف يوصفها بدون ما يقولها.</li><li>فريقه يخمن قبل ما ينتهي الوقت. الفريق الخصم يشوف الكلمة ويراقب.</li><li>صاحب الجلسة يوقف الوقت ويحكم: صح أو خطأ. الصح بنقطة.</li></ol></details>`;
+const how = () => V.kind === 'act' ? 'تمثيل بدون كلام' : 'وصف بالكلام';
+const word = () => `<div class="card"><span class="tag">${how()}</span><div class="big">${esc(V.word)}</div><p>${esc(V.cat)}</p>${V.tip ? `<p>مساعدة: ${esc(V.tip)}</p>` : ''}</div>`;
+const score = edit => `<div class="score">${V.teams.map((t, i) => `<div class="${V.t === i ? 'on' : ''}"><span>${esc(t.name)}</span><span class="big">${t.score}</span>${edit && isHost() ? `<nav>${btn('plus', '+', '', i, `aria-label="زد نقطة ${esc(t.name)}"`)}${btn('minus', '−', '', i, `aria-label="نقص نقطة ${esc(t.name)}"`)}</nav>` : ''}</div>`).join('')}</div>`;
+const who = () => local() ? esc(V.teams[V.t].name) : esc(P(V.actor)?.name ?? '');
+const verb = () => V.kind === 'act' ? 'يمثل' : 'يوصف';
+
+const S = {
+  home: () => `${scene}<main class="home"><h1>بدون كلام</h1><p>فريقين والوقت يمشي. مثّلها أو أوصفها، وخلهم يعرفونها.</p>
+    ${hasServer ? btn('online', 'كل واحد بجواله', 'go') : ''}${btn('local', 'نلعب بجوال واحد', hasServer ? '' : 'go')}${RULES}${hasServer ? '<a href="./">كل الألعاب</a>' : ''}</main>`,
+  enter: () => `<header><b>بدون كلام</b>${btn('home', 'رجوع', 'txt')}</header><main><h2>${join ? 'ادخل الجلسة' : 'كل واحد بجواله'}</h2>
+    <div><label for="nm">اسمك</label><input id="nm" maxlength="14" autocomplete="off" value="${esc(store.get('salfa-name') || '')}"></div>
+    ${join ? `<form style="display:block"><input id="cd" type="hidden" value="${join}"><button class="go" style="width:100%">ادخل الجلسة ${join}</button></form>`
+      : btn('create', 'سوّ جلسة جديدة', 'go') + `<form><label for="cd" style="grid-column:1/-1;margin:0">أو ادخل برقم الجلسة</label><input id="cd" inputmode="numeric" maxlength="4" placeholder="4 أرقام"><button>ادخل</button></form>`}</main>`,
+  lobby() {
+    const h = isHost(), c = V.cfg, host = P(V.host);
+    const chips = (a, list, cur, f) => `<div class="chips">${list.map(x => btn(a, f(x), '', x, `aria-pressed="${x === cur}"${h ? '' : ' disabled'}`)).join('')}</div>`;
+    const cats = kind => `<div class="chips">${Mime.CATS.filter(x => x.kind === kind).map(x => btn('cat', x.name, '', x.name, `aria-pressed="${c.cats.includes(x.name)}"`)).join('')}</div>`;
+    const list = i => V.players.filter(p => p.team === i).map(p => `<div class="pl ${V.online && !V.online.includes(p.id) ? 'off' : ''}">${btn('move', esc(p.name) + (p.id === V.host ? ' (صاحب الجلسة)' : ''), '', p.id, `${h || p.id === V.me ? '' : 'disabled'} title="انقله للفريق الثاني"`)}${h && p.id !== V.me ? btn('kick', '×', 'x', p.id, `aria-label="إخراج ${esc(p.name)}"`) : ''}</div>`).join('');
+    return `<main>${local() ? '<h2>جهّز اللعبة</h2>' : `<div class="room"><span>رقم الجلسة</span><div class="code">${me.room}</div>${btn('share', 'أرسل رابط الدعوة')}</div>`}
+      <div class="teams">${V.teams.map((t, i) => `<section>${h ? `<input id="tn${i}" maxlength="18" aria-label="اسم الفريق ${i + 1}" placeholder="${esc(t.name)}" value="${esc(names[i])}" autocomplete="off">` : `<b>${esc(t.name)}</b>`}${local() ? '' : list(i) || 'ما فيه أحد'}</section>`).join('')}</div>
+      ${local() ? '' : `<p>اضغط على الاسم ينتقل للفريق الثاني.</p>${V.me === V.host ? btn('judge', host.team === -1 ? 'أنت حكم. اضغط تلعب معهم' : 'أبي أكون حكم وما ألعب') : host.team === -1 ? `<p>${esc(host.name)} الحكم.</p>` : ''}`}
+      ${h ? `<div class="set"><h3>تمثيل بدون كلام</h3>${cats('act')}</div><div class="set"><h3>وصف بالكلام</h3>${cats('say')}</div>` : ''}
+      <div class="set"><h3>عدد الجولات لكل فريق</h3>${chips('rounds', Mime.ROUNDS, c.rounds, x => x)}</div>
+      <div class="set"><h3>وقت كل دور</h3>${chips('secs', Mime.SECS, c.secs, x => x < 60 ? x + ' ثانية' : { 60: 'دقيقة', 90: 'دقيقة ونص', 120: 'دقيقتين', 180: '3 دقايق' }[x])}</div>
+      <div class="foot">${h ? btn('start', 'ابدأ اللعبة', 'go') : `<p style="text-align:center">ننتظر ${esc(host.name)} يبدأ اللعبة</p>`}</div></main>`;
+  },
+  ready() {
+    const mine = V.me === V.actor, last = V.last ? `<p>${V.last.ok ? 'صح' : 'ما عرفوها'}: ${esc(V.last.word)}</p>` : '';
+    const go = btn('go', 'ابدأ الوقت', 'go'), sw = V.swaps ? btn('swap', `غيّر الكلمة (باقي ${V.swaps})`) : '';
+    if (local()) return `<main class="mid">${score(1)}${last}${open ? `${word()}<p>لا يشوفها فريقك. جاهز؟</p><div class="foot">${go}${sw}</div>` : `<h2>دور ${who()}</h2><p>عطوا الجوال للي بيطلع، والباقين لا يشوفون.</p><div class="foot">${btn('open', 'أنا اللي بطلع، وريني الكلمة', 'go')}</div>`}</main>`;
+    const sees = V.word != null;
+    return `<main class="mid">${score(1)}${last}<h2>${mine ? 'دورك تطلع' : `${who()} ${verb()}`}</h2>${sees ? word() : `<div class="card"><span class="tag">${how()}</span><div class="big">؟</div><p>${esc(V.cat)}</p></div>`}
+      <p>${mine ? (V.kind === 'act' ? 'مثّلها لفريقك بدون ولا حرف.' : 'أوصفها لفريقك بدون ما تقولها.') : P(V.me).team === V.t ? 'هذا فريقك، استعد تخمن.' : 'لا تعلّم الفريق الثاني بالكلمة.'}</p>
+      <div class="foot">${mine || isHost() ? go + (sees ? sw : '') : '<p>أول ما يبدأ الوقت يطلع لك العداد</p>'}</div></main>`;
+  },
+  play() {
+    const peek = V.word == null ? '' : local() ? `<details><summary>ذكرني بالكلمة</summary><p>${esc(V.word)}</p></details>` : word();
+    return `<main class="mid"><h2>${local() ? who() : `${who()} ${verb()}`}</h2><div class="clock" id="ck"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="#00000033" stroke-width="8"/><circle id="ring" cx="50" cy="50" r="45" fill="none" stroke="#ffc933" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100"/></svg><div class="big" id="sec"></div></div>
+      ${V.word == null ? '<h2>خمّنوا بصوت عالي!</h2>' : peek}<div class="foot">${isHost() ? btn('stop', 'أوقف الوقت', 'go') : ''}</div></main>`;
+  },
+  judge: () => `<main class="mid"><h2>${V.up ? 'انتهى الوقت!' : 'وقف الوقت'}</h2>${word()}<p>${isHost() ? `${esc(V.teams[V.t].name)} عرفوها؟` : `ننتظر حكم ${esc(P(V.host).name)}`}</p>${isHost() ? `<div class="foot two">${btn('mark', 'صح', 'ok', 1)}${btn('mark', 'خطأ', 'no')}</div>` : ''}</main>`,
+  end() {
+    const [a, b] = V.teams, w = a.score === b.score ? null : a.score > b.score ? a : b;
+    return `${scene}<main class="mid"><h2>${w ? `${esc(w.name)} فاز!` : 'تعادل!'}</h2>${V.last ? `<p>${V.last.ok ? 'صح' : 'ما عرفوها'}: ${esc(V.last.word)}</p>` : ''}${score(1)}<div class="foot">${isHost() ? btn('start', 'نلعب مرة ثانية', 'go') + btn('lobby', 'غيّر الفرق أو الأقسام') : `<p>ننتظر ${esc(P(V.host).name)}</p>`}</div></main>`;
+  },
+};
+let last = '';
+function draw() {
+  let h;
+  if (local()) { store.set('mime-local', G); V = Mime.view(G, G.host); clock(); }
+  const inGame = V && (local() || mode === 'online');
+  if (mode === 'home' || mode === 'enter') h = S[mode]();
+  else if (!V) h = '<main class="mid"><h2>ندخل الجلسة</h2></main>';
+  else h = `<header><b>${V.t != null ? `الجولة ${Math.floor(V.turn / 2) + 1} من ${V.cfg.rounds}` : 'بدون كلام'}</b>${isHost() && V.t != null ? btn('finish', 'إنهاء', 'txt') : btn('quit', local() ? 'الرئيسية' : 'اخرج', 'txt')}</header>` + S[V.phase]();
+  document.body.className = inGame && V.t != null ? 't' + V.t : '';
+  if (h !== last) {
+    const f = document.activeElement?.id, s = document.activeElement?.selectionStart, key = mode + V?.phase + V?.turn;
+    $('#app').innerHTML = last = h;
+    const e = f && document.getElementById(f);
+    if (e) { e.focus(); try { e.setSelectionRange(s, s); } catch {} }
+    if (key !== draw.key) scrollTo(0, 0);
+    draw.key = key;
+  }
+  tick();
+}
+let shown = null;
+function tick() {
+  const e = $('#sec');
+  if (!e || V?.phase !== 'play') { shown = null; return; }
+  const ms = Math.max(0, endAt - Date.now()), s = Math.ceil(ms / 1000);
+  $('#ring').setAttribute('stroke-dasharray', `${ms / V.cfg.secs / 10} 100`);
+  if (s !== shown || !e.textContent) { e.textContent = s; $('#ck').classList.toggle('hot', s <= 10); if (s <= 5 && s > 0 && s !== shown) beep(700, .08); shown = s; }
+  if (!ms && !rang) { rang = true; beep(240, .9); send({ t: 'timeup' }); setTimeout(() => { if (V?.phase === 'play') rang = false; }, 2000); }
+}
+setInterval(tick, 200);
+
+const name = () => { const n = $('#nm').value.trim(); if (!n) { toast('اكتب اسمك أول'); $('#nm').focus(); } else store.set('salfa-name', n); return n; };
+const cfg = v => send({ t: 'cfg', v });
+let sure = 0;
+const twice = t => { if (Date.now() - sure < 3000) { sure = 0; return true; } sure = Date.now(); toast(t); };
+const A = {
+  home() { mode = 'home'; draw(); },
+  local() { mode = 'local'; G ||= store.get('mime-local'); if (!G) { G = Object.assign(Mime.create(), { local: true }); Mime.add(G, 'الحكم'); G.players[0].team = -1; } open = false; draw(); },
+  online() { mode = 'enter'; draw(); },
+  async create() { const n = name(); if (!n) return; const r = await call({ t: 'create', name: n }); if (r.key) connect(r); },
+  async quit() { if (local()) { mode = 'home'; V = null; return draw(); } if (twice('اضغط مرة ثانية للخروج')) { await send({ t: 'leave' }); if (me) quit(); } },
+  finish() { if (twice('اضغط مرة ثانية لإنهاء اللعبة')) send({ t: 'lobby' }); },
+  open() { open = true; draw(); },
+  move(v) { send({ t: 'team', v, to: P(v).team ? 0 : 1 }); },
+  judge() { const p = P(V.me); send({ t: 'team', v: p.id, to: p.team === -1 ? 0 : -1 }); },
+  cat(v) { const c = V.cfg.cats; cfg({ cats: c.includes(v) ? c.filter(x => x !== v) : [...c, v] }); },
+  rounds(v) { cfg({ rounds: +v }); }, secs(v) { cfg({ secs: +v }); },
+  start() { send({ t: 'start', names }); },
+  mark(v) { send({ t: 'mark', ok: !!v, turn: V.turn }); },
+  plus(v) { send({ t: 'adj', v: +v, d: 1 }); }, minus(v) { send({ t: 'adj', v: +v, d: -1 }); },
+  async share() {
+    const u = location.href;
+    if (navigator.share) return navigator.share({ title: 'بدون كلام', text: 'ادخل معنا نلعب بدون كلام', url: u }).catch(() => {});
+    try { await navigator.clipboard.writeText(u); toast('تم نسخ الرابط، أرسله لربعك'); } catch { toast('أرسل لهم رقم الجلسة: ' + me.room); }
+  },
+};
+document.addEventListener('click', e => {
+  wake();
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const { a, v } = b.dataset;
+  A[a] ? A[a](v) : send({ t: a, v });
+});
+document.addEventListener('input', e => { const m = e.target.id.match(/^tn(\d)$/); if (m) { names[m[1]] = e.target.value; store.set('mime-names', names); } });
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  const n = name(); if (!n) return;
+  const r = await call({ t: 'join', room: $('#cd').value.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).trim(), name: n });
+  if (r.key) connect(r);
+});
+function boot(d) {
+  if (d?.G) { G = d.G; mode = 'local'; }
+  draw();
+  fetch('api/ping').then(r => r.json()).then(r => {
+    if (!r.salfa) return;
+    hasServer = true;
+    if (mode !== 'home') return;
+    const s = store.get('mime-room');
+    if (s && (!join || join === s.room)) return connect(s);
+    if (join) mode = 'enter';
+    draw();
+  }).catch(() => {});
+}
+window.claude?.hot?.snapshot?.(() => local() ? { G } : {});
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+}
+</script></body></html>
